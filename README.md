@@ -2,7 +2,11 @@
 
 Transform your messy thoughts into clear, structured project outlines using AI. Users can either **type or speak** their ideas, and MindMeld uses the **Google Gemini API** to return a complete project plan with name, description, features, tech stack, and roadmap.
 
-![MindMeld Demo](https://via.placeholder.com/800x400/667eea/ffffff?text=MindMeld+Demo)
+## 🚀 Live Demo
+
+🔗 **[Try MindMeld Live](https://your-deployment-url.com)** *(Deploy to see live demo)*
+
+![MindMeld Demo](https://via.placeholder.com/800x400/6366f1/ffffff?text=MindMeld+Demo)
 
 ## ✨ Features
 
@@ -31,10 +35,13 @@ Transform your messy thoughts into clear, structured project outlines using AI. 
    ```
 
 3. **Set up your Gemini API key:**
-   - Open the `.env` file
-   - Your API key is already configured there
-   ```env
-   GEMINI_API_KEY=AIzaSyAsdAcDo2jC2jtBsAn0BP18NBkrP_0xvs0
+   - Copy `.env.example` to `.env`
+   - Get your API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+   - Replace `your_gemini_api_key_here` with your actual API key
+   ```bash
+   # Copy the example file
+   cp .env.example .env
+   # Then edit .env with your API key
    ```
 
 4. **Start the development server:**
@@ -170,20 +177,32 @@ The modular structure makes it easy to add features:
 
 ## 🚀 Deployment Options
 
-### Option 1: Heroku
-1. Create a Heroku app
-2. Set `OPENAI_API_KEY` in Heroku config vars
-3. Deploy with Git
+### Option 1: Railway (Recommended)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/mindmeld)
+
+1. Click the Railway deploy button
+2. Set your `GEMINI_API_KEY` environment variable
+3. Deploy and enjoy!
 
 ### Option 2: Vercel
-1. Connect your GitHub repository
-2. Set environment variables in Vercel dashboard
-3. Deploy automatically on push
+1. Fork this repository
+2. Connect your GitHub to Vercel
+3. Set environment variables in Vercel dashboard
+4. Deploy automatically on push
 
-### Option 3: DigitalOcean App Platform
+### Option 3: Heroku
+```bash
+# Install Heroku CLI and login
+heroku create your-mindmeld-app
+heroku config:set GEMINI_API_KEY=your_api_key_here
+git push heroku main
+```
+
+### Option 4: DigitalOcean App Platform
 1. Create a new app from GitHub
 2. Configure environment variables
-3. Set build and run commands
+3. Set build command: `npm install`
+4. Set run command: `npm start`
 
 ## 🤝 Contributing
 
@@ -208,10 +227,17 @@ npm test
 
 ## 🔐 Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `OPENAI_API_KEY` | Your OpenAI API key | Yes |
-| `PORT` | Server port (default: 5000) | No |
+Create a `.env` file in the root directory with the following variables:
+
+| Variable | Description | Required | Example |
+|----------|-------------|----------|---------|
+| `GEMINI_API_KEY` | Your Google Gemini API key | Yes | `AIzaSyAbc123...` |
+| `PORT` | Server port (default: 5000) | No | `5000` |
+
+**Getting your Gemini API Key:**
+1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Create a new API key
+3. Copy the key to your `.env` file
 
 ## 🐛 Troubleshooting
 
