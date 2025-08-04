@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMeld - From Idea to Plan in Seconds</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>MindMeld</span>
+            </div>
+            <div class="nav-links">
+                <a href="#how-it-works" class="nav-link">How it works</a>
+                <a href="#" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">From Idea to Plan in Seconds</h1>
+                <p class="hero-subtitle">MindMeld helps you clarify vague ideas into real, structured projects using AI.</p>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="ideaInput" 
+                        placeholder="Describe your idea in one sentence..."
+                        rows="3"
+                    ></textarea>
+                    <button id="voiceBtn" class="voice-btn" title="Click to speak">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">Clarify My Idea</span>
+                    <i class="fas fa-magic"></i>
+                </button>
+                <div id="voiceStatus" class="voice-status hidden">
+                    <div class="voice-indicator">
+                        <i class="fas fa-microphone-alt"></i>
+                        <span>Listening... Click anywhere to stop</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loadingSection" class="loading-section hidden">
+            <div class="loading-content">
+                <div class="loading-spinner">
+                    <div class="spinner-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <p class="loading-text">AI is processing your idea<span class="typing-dots">...</span></p>
+            </div>
+        </section>
+
+        <!-- Output Section -->
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-header">
+                <h2 class="result-title">Your Structured Project Plan</h2>
+                <button id="newIdeaBtn" class="new-idea-btn">
+                    <i class="fas fa-plus"></i>
+                    New Idea
+                </button>
+            </div>
+
+            <div class="result-grid">
+                <!-- Project Name Card -->
+                <div class="result-card project-name-card">
+                    <div class="card-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Project Name</h3>
+                    </div>
+                    <div class="card-content">
+                        <h2 id="projectName" class="project-name"></h2>
+                    </div>
+                </div>
+
+                <!-- Description Card -->
+                <div class="result-card description-card">
+                    <div class="card-header">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Description</h3>
+                    </div>
+                    <div class="card-content">
+                        <p id="projectDescription"></p>
+                    </div>
+                </div>
+
+                <!-- Features Card -->
+                <div class="result-card features-card">
+                    <div class="card-header">
+                        <i class="fas fa-star"></i>
+                        <h3>Core Features</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul id="featuresList"></ul>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Card -->
+                <div class="result-card tech-card">
+                    <div class="card-header">
+                        <i class="fas fa-tools"></i>
+                        <h3>Tech Stack</h3>
+                    </div>
+                    <div class="card-content">
+                        <div id="techStack" class="tech-tags"></div>
+                    </div>
+                </div>
+
+                <!-- Roadmap Card -->
+                <div class="result-card roadmap-card full-width">
+                    <div class="card-header">
+                        <i class="fas fa-route"></i>
+                        <h3>Development Roadmap</h3>
+                    </div>
+                    <div class="card-content">
+                        <ol id="roadmapList"></ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="exportBtn" class="action-btn primary">
+                    <i class="fas fa-download"></i>
+                    Export Plan
+                </button>
+                <button id="shareBtn" class="action-btn secondary">
+                    <i class="fas fa-share"></i>
+                    Share
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section id="errorSection" class="error-section hidden">
+            <div class="error-card">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 class="error-title">Oops! Something went wrong</h3>
+                <p id="errorMessage" class="error-message">Please try again in a moment.</p>
+                <button id="retryBtn" class="retry-btn">
+                    <i class="fas fa-redo"></i>
+                    Try Again
+                </button>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works-section">
+            <div class="how-it-works-content">
+                <h2 class="section-title">How MindMeld Works</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Share Your Idea</h3>
+                            <p>Type or speak your rough idea - it can be messy, incomplete, or just a sentence</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>AI Processing</h3>
+                            <p>Google Gemini AI analyzes your input and structures it into clear components</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Get Your Plan</h3>
+                            <p>Receive a complete project outline with name, features, tech stack, and roadmap</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Built with <i class="fas fa-heart"></i> using Google Gemini AI</p>
+            <div class="footer-links">
+                <a href="https://github.com" class="footer-link">
+                    <i class="fab fa-github"></i>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
